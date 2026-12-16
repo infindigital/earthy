@@ -3,119 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Earthy by Ellenza — Clinical skincare, grown from nature</title>
-<meta name="claude:search" content="A fully animated e-commerce storefront for a skincare brand and aesthetic skin clinic. Scroll through a hero, pinned product storytelling, a filterable shop with a working cart, ingredients, clinic treatments and locations. Soft green, cream and clay editorial look; like a luxury beauty brand site.">
+<title>Earthy by Ellenza — Skincare &amp; Aesthetic Skin Clinic</title>
+<meta name="claude:search" content="A fully animated e-commerce website for a skincare brand and aesthetic skin clinic, built with real product photography. A dark editorial hero with oversized type, pinned product callouts, a numbered actives section, shop by concern, a filterable shop with a working cart, and clinic treatments.">
 <meta name="description" content="Earthy by Ellenza: lab-tested skincare and an aesthetic skin clinic in Mangaluru and Mumbai.">
-<link rel="preload" href="vendor/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="is-loading">
 
 <div class="loader" aria-hidden="true">
-  <div class="loader__mark"><span>Earthy</span><i>by Ellenza</i></div>
-  <div class="loader__bar"><b></b></div>
-  <div class="loader__count">0</div>
+  <img src="assets/img/logo.webp" alt="" class="loader__logo">
+  <div class="loader__word"><span>EARTHY</span></div>
+  <div class="loader__count"><b>0</b>%</div>
 </div>
-
 <div class="cursor" aria-hidden="true"><span></span></div>
 
 <header class="nav" id="nav">
-  <a href="#top" class="nav__logo" aria-label="Earthy by Ellenza">Earthy<i>by Ellenza</i></a>
+  <a href="#top" class="nav__logo" aria-label="Earthy by Ellenza"><img src="assets/img/logo.webp" alt=""><span>Earthy <i>by Ellenza</i></span></a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="#shop" data-text="Shop">Shop</a>
-    <a href="#ritual" data-text="Ritual">Ritual</a>
-    <a href="#ingredients" data-text="Actives">Actives</a>
-    <a href="#clinic" data-text="Clinic">Clinic</a>
-    <a href="#voices" data-text="Stories">Stories</a>
-    <a href="#visit" data-text="Visit">Visit</a>
+    <a href="#shop">Shop</a><a href="#anatomy">Formula</a><a href="#concerns">Concerns</a><a href="#clinic">Clinic</a><a href="#visit">Visit</a>
   </nav>
   <div class="nav__actions">
-    <button class="cartbtn" id="openCart" aria-label="Open cart"><span>Bag</span><b id="cartCount">0</b></button>
+    <button class="cartbtn" id="openCart" aria-label="Open bag"><span>Bag</span><b id="cartCount">0</b></button>
     <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
   </div>
 </header>
-
 <div class="mmenu" id="mmenu">
-  <a href="#shop">Shop</a><a href="#ritual">Ritual</a><a href="#ingredients">Actives</a><a href="#clinic">Clinic</a><a href="#voices">Stories</a><a href="#visit">Visit</a>
+  <a href="#shop">Shop</a><a href="#anatomy">Formula</a><a href="#concerns">Concerns</a><a href="#clinic">Clinic</a><a href="#visit">Visit</a>
 </div>
 
 <main id="top">
 
-<!-- HERO -->
+<!-- HERO : dark, oversized type behind the product -->
 <section class="hero" id="hero">
-  <div class="hero__bg">
-    <div class="orb orb--a"></div><div class="orb orb--b"></div><div class="orb orb--c"></div>
-    <div class="grain"></div>
-  </div>
-  <div class="hero__ring"><svg viewBox="0 0 600 600"><defs><path id="circ" d="M300,300 m-260,0 a260,260 0 1,1 520,0 a260,260 0 1,1 -520,0"/></defs><text><textPath href="#circ">LAB TESTED · BARRIER FIRST · MADE IN INDIA · DERMAT-MINDED · LAB TESTED · BARRIER FIRST · MADE IN INDIA · DERMAT-MINDED ·</textPath></text></svg></div>
-  <div class="hero__copy">
-    <p class="eyebrow reveal-line"><span>Aesthetic skin clinic &amp; skincare — Mangaluru · Mumbai</span></p>
-    <h1 class="hero__title" data-split>
-      <span class="ln"><span>Skin that</span></span>
-      <span class="ln"><span><em>remembers</em> how</span></span>
-      <span class="ln"><span>to glow.</span></span>
-    </h1>
-    <p class="hero__sub fade-up">Barrier-first formulas from the clinic floor to your shelf — tested in an independent lab, made gently, built to last.</p>
-    <div class="hero__cta fade-up">
-      <a href="#shop" class="btn btn--solid magnetic"><span>Shop the collection</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="#clinic" class="btn btn--ghost magnetic"><span>Book a treatment</span></a>
-    </div>
-  </div>
-  <div class="hero__stage" id="heroStage">
-    <div class="hero__glow"></div>
-    <div class="hero__bottle" data-bottle="dropper" data-tone="sage" data-no="01" data-name="Silk"></div>
-    <div class="hero__bottle hero__bottle--b" data-bottle="pump" data-tone="clay" data-no="02" data-name="Glow"></div>
-    <div class="hero__bottle hero__bottle--c" data-bottle="jar" data-tone="cream" data-no="03" data-name="Barrier"></div>
-    <div class="leaf leaf--1"></div><div class="leaf leaf--2"></div><div class="leaf leaf--3"></div>
-    <div class="chip chip--1"><b>5.0</b> rated Berry Cocktail</div>
-    <div class="chip chip--2"><i></i> Independent lab tested</div>
-  </div>
-  <div class="hero__scroll"><span></span>Scroll</div>
-</section>
+  <div class="hero__pin">
+    <div class="hero__light"></div>
+    <div class="hero__grid"></div>
+    <div class="hero__dots"></div>
 
-<!-- MARQUEE -->
-<section class="marquee" aria-hidden="true">
-  <div class="marquee__track">
-    <span>Blue Lotus</span><i>✦</i><span>Rice Glass</span><i>✦</i><span>Ceramides</span><i>✦</i><span>Peptides</span><i>✦</i><span>Aloe Vera</span><i>✦</i><span>Berry Extracts</span><i>✦</i><span>Silk Barrier</span><i>✦</i>
-    <span>Blue Lotus</span><i>✦</i><span>Rice Glass</span><i>✦</i><span>Ceramides</span><i>✦</i><span>Peptides</span><i>✦</i><span>Aloe Vera</span><i>✦</i><span>Berry Extracts</span><i>✦</i><span>Silk Barrier</span><i>✦</i>
+    <div class="meta meta--tl"><span>//</span> Barrier-first<br>skincare, from the<br>clinic floor</div>
+    <div class="meta meta--top"><span>Earthy by Ellenza //</span></div>
+    <a href="#shop" class="meta meta--tr" aria-label="Shop"><span>// Lab tested<br>actives</span><i><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+
+    <h1 class="hero__type" aria-label="Skin renewal, barrier recovery, deep hydration, calm radiance">
+      <span class="row is-lit"><span>SKIN RENEWAL &amp;</span></span>
+      <span class="row"><span>BARRIER RECOVERY &amp;</span></span>
+      <span class="row is-lit"><span>DEEP HYDRATION &amp;</span></span>
+      <span class="row"><span>CALM RADIANCE</span></span>
+    </h1>
+
+    <div class="hero__photos" id="heroPhotos">
+      <figure class="hp is-on"><img src="assets/img/hero-peptide.webp" alt="Blue Lotus Peptide Renewal Cream"></figure>
+      <figure class="hp"><img src="assets/img/hero-rice.webp" alt="Rice Glass Instant Polish"></figure>
+      <figure class="hp"><img src="assets/img/hero-silk.webp" alt="Silk Barrier Balm"></figure>
+    </div>
+
+    <a href="#shop" class="hero__pill" id="heroPill">
+      <span id="hpName">Blue Lotus Peptide Renewal Cream</span><small id="hpPrice">₹1,599</small>
+    </a>
+    <div class="hero__count"><b id="hpNo">01</b> / 03</div>
+    <div class="hero__scroll">Scroll</div>
   </div>
 </section>
 
 <!-- STATEMENT -->
 <section class="statement">
-  <p class="statement__text" data-words>We don't chase trends. We rebuild the barrier, calm the surface and let your skin do what it already knows how to do — shine.</p>
+  <p class="eyebrow">// About Earthy</p>
+  <p class="statement__text" data-words>An aesthetic skin clinic in Mangaluru and Mumbai, bringing you closer to nature with personalised treatments and lab-tested skincare — designed to restore your skin's natural vitality and glow.</p>
   <div class="stats">
-    <div><b data-count="55">0</b><span>Formulas &amp; combos</span></div>
-    <div><b data-count="2">0</b><span>Clinics in India</span></div>
+    <div><b data-count="16" data-suffix="">0</b><span>Hero products</span></div>
+    <div><b data-count="2" data-suffix="">0</b><span>Clinics</span></div>
+    <div><b data-count="7" data-suffix="">0</b><span>Skin concerns</span></div>
     <div><b data-count="100" data-suffix="%">0</b><span>Lab tested</span></div>
-    <div><b data-count="7">0</b><span>Skin concerns solved</span></div>
   </div>
 </section>
 
-<!-- RITUAL — pinned product anatomy -->
-<section class="ritual" id="ritual">
-  <div class="ritual__pin">
-    <h2 class="ritual__bg" aria-hidden="true">RENEWAL</h2>
-    <div class="ritual__head">
-      <p class="eyebrow">The ritual</p>
-      <h2 class="h2">One bottle.<br><em>Four quiet jobs.</em></h2>
+<!-- ANATOMY : pinned product + callouts (ref 1) -->
+<section class="anatomy" id="anatomy">
+  <div class="anatomy__pin">
+    <div class="anatomy__bg" aria-hidden="true">BLUE LOTUS</div>
+
+    <aside class="rail" id="rail">
+      <div class="rail__item is-on"><img src="assets/img/lotuscream.webp" alt=""><span>Peptide<br>support</span></div>
+      <div class="rail__item"><img src="assets/img/lotuscleanser.webp" alt=""><span>Calm<br>cleanse</span></div>
+      <div class="rail__item"><img src="assets/img/bff.webp" alt=""><span>Barrier<br>recovery</span></div>
+      <div class="rail__item"><img src="assets/img/riceglass.webp" alt=""><span>Glass<br>polish</span></div>
+    </aside>
+
+    <div class="anatomy__stage">
+      <div class="anatomy__frame">
+        <img class="af is-on" src="assets/img/lotuscream.webp" alt="Blue Lotus Peptide Renewal Cream">
+        <img class="af" src="assets/img/lotuscleanser.webp" alt="Blue Lotus Cleanser">
+        <img class="af" src="assets/img/bff.webp" alt="BFF Barrier Strengthening Cream">
+        <img class="af" src="assets/img/riceglass.webp" alt="Rice Glass Instant Polish">
+      </div>
+      <div class="pill pill--1 is-on" data-s="0">Peptide-led renewal<i>✦</i></div>
+      <div class="pill pill--2 is-on" data-s="0">Calms the look of redness</div>
+      <div class="pill pill--3 is-on" data-s="0"><i>✦</i>Light, daily hydration</div>
+      <div class="pill pill--4 is-on" data-s="0">Soft, balanced finish</div>
     </div>
-    <div class="ritual__stage">
-      <div class="ritual__bottle" data-bottle="dropper" data-tone="sage" data-no="02" data-name="Renewal" data-big></div>
-      <div class="ritual__rail"><span></span></div>
-      <div class="call call--1" data-step="0"><i></i>Refines uneven texture</div>
-      <div class="call call--2" data-step="1"><i></i>Supports deep hydration</div>
-      <div class="call call--3" data-step="2"><i></i>Helps restore the skin barrier</div>
-      <div class="call call--4" data-step="3"><i></i>Leaves skin renewed &amp; balanced</div>
-      <div class="ritual__ring"></div>
+
+    <div class="anatomy__title">
+      <p class="eyebrow">// The Blue Lotus ritual</p>
+      <h2 class="h2" id="anTitle">Peptide<br>support</h2>
+      <p id="anText">A cream that keeps skin soft, bouncy and visibly renewed — without feeling heavy.</p>
     </div>
-    <ol class="ritual__steps">
-      <li class="is-on"><b>01</b><span>Texture<br>refinement</span></li>
-      <li><b>02</b><span>Deep<br>hydration</span></li>
-      <li><b>03</b><span>Barrier<br>recovery</span></li>
-      <li><b>04</b><span>Calm<br>radiance</span></li>
-    </ol>
+  </div>
+</section>
+
+<!-- CONCERNS -->
+<section class="concerns" id="concerns">
+  <div class="concerns__pin">
+    <div class="concerns__intro">
+      <p class="eyebrow">// Shop by skin concern</p>
+      <h2 class="h2">What is your<br>skin telling<br>you?</h2>
+      <p>Pick the concern. We'll show you what to reach for.</p>
+    </div>
+    <div class="concerns__track" id="cTrack">
+      <a href="#shop" class="ccard" data-go="all"><img src="assets/img/c-acne.webp" alt=""><b>Acne Prone</b><span>6 products</span></a>
+      <a href="#shop" class="ccard" data-go="all"><img src="assets/img/c-darkspots.webp" alt=""><b>Dark spots</b><span>13 products</span></a>
+      <a href="#shop" class="ccard" data-go="cream"><img src="assets/img/c-dry.webp" alt=""><b>Dry</b><span>15 products</span></a>
+      <a href="#shop" class="ccard" data-go="treat"><img src="assets/img/c-dullness.webp" alt=""><b>Dullness</b><span>16 products</span></a>
+      <a href="#shop" class="ccard" data-go="all"><img src="assets/img/c-oily.webp" alt=""><b>Oily</b><span>14 products</span></a>
+      <a href="#shop" class="ccard" data-go="all"><img src="assets/img/c-normal.webp" alt=""><b>Normal</b><span>18 products</span></a>
+    </div>
   </div>
 </section>
 
@@ -123,10 +134,10 @@
 <section class="shop" id="shop">
   <div class="shop__head">
     <div>
-      <p class="eyebrow">The collection</p>
-      <h2 class="h2" data-split2>Shop by what<br>your skin <em>needs.</em></h2>
+      <p class="eyebrow">// The collection</p>
+      <h2 class="h2" data-split2>Shop all<br>products</h2>
     </div>
-    <div class="filters" id="filters" role="tablist">
+    <div class="filters" id="filters">
       <button class="is-on" data-f="all">All</button>
       <button data-f="cleanser">Cleansers</button>
       <button data-f="treat">Toners &amp; Serums</button>
@@ -136,36 +147,39 @@
     </div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="shop__note">Free shipping across India on orders above ₹999 · Secure checkout · 7-day easy returns</p>
+  <p class="shop__note">Secure checkout · Lab tested formulas · Shipping across India</p>
 </section>
 
-<!-- INGREDIENTS horizontal -->
-<section class="ing" id="ingredients">
-  <div class="ing__pin">
-    <div class="ing__intro">
-      <p class="eyebrow">Active components</p>
-      <h2 class="h2">What's<br><em>inside.</em></h2>
-      <p>Every active earns its place. No filler, no fragrance theatre — just what your skin can use.</p>
+<!-- ACTIVES (ref 3) -->
+<section class="actives" id="actives">
+  <h2 class="actives__title" data-split2>Rice Glass,<br>explained</h2>
+  <div class="actives__body">
+    <div class="actives__left">
+      <p class="eyebrow">// 15-minute glass-skin ritual</p>
+      <ul class="tags">
+        <li>Smooth</li><li>Polished</li><li>Hydrated</li>
+      </ul>
+      <div class="darkbox"><b>Rice</b><span>extract</span><b>Polish</b><span>15-minute ritual</span><b>Glow</b><span>glass-skin finish</span></div>
     </div>
-    <div class="ing__track" id="ingTrack">
-      <article class="icard" style="--c:#c9d6b8"><div class="icard__art" data-art="lotus"></div><b>01</b><h3>Blue Lotus</h3><p>Antioxidant-rich petal extract that calms redness and brightens a tired complexion.</p></article>
-      <article class="icard" style="--c:#efe3cc"><div class="icard__art" data-art="rice"></div><b>02</b><h3>Rice Glass</h3><p>Fermented rice water and gentle polish for that poreless, glassy finish.</p></article>
-      <article class="icard" style="--c:#d5e3c9"><div class="icard__art" data-art="aloe"></div><b>03</b><h3>Aloe Vera Gel</h3><p>Cooling, water-binding gel that soothes instantly and keeps the surface supple.</p></article>
-      <article class="icard" style="--c:#f1d9cf"><div class="icard__art" data-art="berry"></div><b>04</b><h3>Berry Cocktail</h3><p>Vitamin-rich fruit extracts that lift dullness without stripping.</p></article>
-      <article class="icard" style="--c:#e6dccb"><div class="icard__art" data-art="oat"></div><b>05</b><h3>Oat &amp; Ceramides</h3><p>The barrier builders — seal moisture in and keep irritants out.</p></article>
-      <article class="icard" style="--c:#cfd9d2"><div class="icard__art" data-art="peptide"></div><b>06</b><h3>Peptides</h3><p>Signal skin to rebuild firmness and fine-line resilience overnight.</p></article>
-    </div>
+    <div class="actives__photo"><img src="assets/img/hero-rice.webp" alt="Rice Glass Instant Polish"></div>
+    <ol class="actives__list">
+      <li><b>/01</b><strong>Rice extract</strong><span>gentle, soft-focus polish</span></li>
+      <li><b>/02</b><strong>Instant polish</strong><span>smooths in minutes</span></li>
+      <li><b>/03</b><strong>Hydration</strong><span>leaves skin supple</span></li>
+      <li><b>/04</b><strong>Barrier-friendly</strong><span>no stripped, tight feel</span></li>
+      <li><b>/05</b><strong>Glass finish</strong><span>luminous, even-looking skin</span></li>
+    </ol>
   </div>
 </section>
 
 <!-- LAB -->
 <section class="lab">
   <div class="lab__inner">
-    <div class="lab__ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="70"/></svg><b>Lab<br>tested</b></div>
+    <img src="assets/img/model.webp" alt="" class="lab__img">
     <div>
-      <p class="eyebrow">Our commitment to quality</p>
-      <h2 class="h2">Transparency<br><em>you can trust.</em></h2>
-      <p class="lab__p">Independent laboratory testing for greater confidence in your skincare choices. Every batch, every claim, on the record.</p>
+      <p class="eyebrow">// Our commitment to quality</p>
+      <h2 class="h2">Lab tested.<br>Transparency<br>you can trust.</h2>
+      <p class="lab__p">Independent laboratory testing for greater confidence in your skincare choices.</p>
     </div>
   </div>
 </section>
@@ -173,8 +187,9 @@
 <!-- CLINIC -->
 <section class="clinic" id="clinic">
   <div class="clinic__head">
-    <p class="eyebrow">Aesthetic skin clinic</p>
-    <h2 class="h2">Professional treatments for<br><em>acne scars, tone &amp; glow.</em></h2>
+    <p class="eyebrow">// Aesthetic skin clinic</p>
+    <h2 class="h2">Transform your skin with<br>professional treatments</h2>
+    <p class="clinic__sub">Advanced treatments designed to reduce acne scars, even skin tone and enhance your skin's natural glow.</p>
   </div>
   <div class="clinic__body">
     <ul class="tlist" id="tlist">
@@ -186,69 +201,39 @@
       <li data-i="5"><span>06</span>Pre-Wedding Skin Treatment<i>→</i></li>
       <li data-i="6"><span>07</span>Hair Treatment<i>→</i></li>
     </ul>
-    <div class="tview" id="tview">
-      <div class="tview__art" id="tart"></div>
-      <h3 id="ttitle">Skin Treatments</h3>
+    <div class="tview">
+      <div class="tview__no" id="tno">01</div>
+      <h3 id="ttitle"></h3>
       <p id="tdesc"></p>
-      <a href="#visit" class="btn btn--solid magnetic"><span>Book a consultation</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#visit" class="btn btn--light magnetic"><span>Book a consultation</span></a>
     </div>
   </div>
-  <div class="clinic__pills">
-    <div><b>One sitting</b><span>Treatment</span></div>
-    <div><b>Target based</b><span>Treatment</span></div>
-  </div>
-</section>
-
-<!-- VOICES -->
-<section class="voices" id="voices">
-  <p class="eyebrow">Stories</p>
-  <div class="vslider" id="vslider">
-    <blockquote class="is-on"><p>“My skin finally stopped reacting. The barrier cream is the only thing that kept my redness quiet through the humid season.”</p><cite>Aishwarya · Mangaluru</cite></blockquote>
-    <blockquote><p>“Pre-wedding treatments at the clinic were so thoughtful — no shortcuts, no overselling. I glowed on the day and long after.”</p><cite>Priya · Mumbai</cite></blockquote>
-    <blockquote><p>“Berry Cocktail face wash is a daily thing now. Clean, soft, never tight. Honestly the best ₹550 I spend.”</p><cite>Rohan · Bengaluru</cite></blockquote>
-  </div>
-  <div class="vdots" id="vdots"><button class="is-on"></button><button></button><button></button></div>
+  <div class="clinic__pills"><div><b>One sitting</b><span>treatment</span></div><div><b>Target based</b><span>treatment</span></div></div>
 </section>
 
 <!-- VISIT -->
 <section class="visit" id="visit">
   <div class="visit__cta">
-    <h2 class="visit__big" data-split2>Let's start<br>with <em>your skin.</em></h2>
-    <a href="tel:+919741861767" class="btn btn--light magnetic"><span>Call +91 97418 61767</span></a>
+    <h2 class="visit__big" data-split2>Let's start<br>with your skin.</h2>
+    <a href="tel:+919741861767" class="btn btn--solid magnetic"><span>+91 97418 61767</span></a>
   </div>
   <div class="locs">
-    <div class="loc">
-      <h3>Mangaluru</h3>
-      <p>Bejai Main Rd, opp. KSRTC Bustand,<br>Lalbagh, Mangaluru, Karnataka 575004</p>
-      <p>+91 97418 61767<br>Mon – Fri · 10.30am – 8.00pm</p>
-    </div>
-    <div class="loc">
-      <h3>Mumbai</h3>
-      <p>Shop no 5, Manju Villa, 246, Waterfield Road,<br>above Faredoons Cafe, Khar, Bandra West, Mumbai 400050</p>
-      <p>+91 84549 04461<br>Mon – Fri · 12pm – 9pm</p>
-    </div>
-    <div class="loc">
-      <h3>Write to us</h3>
-      <p><a href="mailto:info@earthybyellenza.com">info@earthybyellenza.com</a></p>
-      <form class="news" id="news"><input type="email" required placeholder="Your email for skin notes"><button aria-label="Subscribe">→</button></form>
-    </div>
+    <div class="loc"><h3>Mangaluru</h3><p>Bejai Main Rd, opp. KSRTC Bustand,<br>Lalbagh, Mangaluru, Karnataka 575004</p><p>+91 97418 61767<br>Mon – Fri · 10.30am – 8.00pm</p></div>
+    <div class="loc"><h3>Mumbai</h3><p>Shop no 5, Manju Villa, 246, Waterfield Road,<br>above Faredoons Cafe, Khar, Bandra West, Mumbai 400050</p><p>+91 84549 04461<br>Mon – Fri · 12pm – 9pm</p></div>
+    <div class="loc"><h3>Write to us</h3><p>info@earthybyellenza.com</p>
+      <form class="news" id="news"><input type="email" required placeholder="Email for skin notes"><button aria-label="Subscribe">→</button></form></div>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <div class="foot__word" aria-hidden="true">Earthy</div>
-  <div class="foot__row">
-    <span>© Earthy by Ellenza. All rights reserved.</span>
-    <span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Refunds</a> · <a href="#">Shipping</a></span>
-  </div>
+  <div class="foot__word" aria-hidden="true">EARTHY</div>
+  <div class="foot__row"><span>© Earthy by Ellenza. All rights reserved.</span><span>Privacy · Terms · Refunds · Shipping</span></div>
 </footer>
 
-<!-- CART -->
 <div class="scrim" id="scrim"></div>
 <aside class="cart" id="cart" aria-label="Shopping bag">
   <div class="cart__head"><h3>Your bag</h3><button id="closeCart" aria-label="Close">✕</button></div>
-  <div class="cart__ship"><span id="shipText"></span><div><b id="shipBar"></b></div></div>
   <div class="cart__items" id="cartItems"></div>
   <div class="cart__foot">
     <div class="cart__sub"><span>Subtotal</span><b id="cartSub">₹0</b></div>
@@ -260,7 +245,6 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/bottles.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
