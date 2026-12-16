@@ -153,20 +153,26 @@
   $$('[data-count]').forEach(el => { const end = +el.dataset.count, o = { v: 0 }, suf = el.dataset.suffix ?? '+';
     ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: end, duration: 2, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v) + suf }) }); });
 
-  /* ---------- ANATOMY: pinned callouts ---------- */
-  const afs = $$('.af'), rail = $$('.rail__item'), pills = $$('.pill');
-  let cur = 0;
-  function paintPills(i) { const ps = ANAT[i][2]; pills.forEach((p, k) => { p.innerHTML = (k === 2 ? '<i>✦</i>' : '') + ps[k] + (k === 0 ? '<i>✦</i>' : ''); }); }
-  paintPills(0);
-  function setAnat(i) {
-    if (i === cur) return; cur = i;
-    afs.forEach((a, k) => a.classList.toggle('is-on', k === i)); rail.forEach((r, k) => r.classList.toggle('is-on', k === i));
-    $('#anTitle').innerHTML = ANAT[i][0]; $('#anText').textContent = ANAT[i][1];
-    pills.forEach((p, k) => { p.classList.remove('is-on'); setTimeout(() => { paintPills(i); p.classList.add('is-on'); }, 150 + k * 130); });
-  }
-  ScrollTrigger.create({ trigger: '.anatomy', start: 'top top', end: '+=260%', pin: '.anatomy__pin', scrub: true, anticipatePin: 1, onUpdate: s => setAnat(Math.min(3, Math.floor(s.progress * 4))) });
-  gsap.set('.anatomy__bg', { yPercent: -50 });
-  gsap.fromTo('.anatomy__bg', { xPercent: -8 }, { xPercent: 8, ease: 'none', scrollTrigger: { trigger: '.anatomy', start: 'top top', end: '+=260%', scrub: true } });
+  /* ---------- RITUAL: stacking cards ---------- */
+  const rc = $$('.rcard');
+  rc.forEach((card, i) => {
+    card.style.setProperty('--i', i);
+    const im = $('.rcard__img img', card);
+    gsap.fromTo(im, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from($$('.rcard__txt > *', card), { y: 40, opacity: 0, stagger: .1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 75%' } });
+    if (rc[i + 1]) gsap.to(card, { scale: .93, filter: 'brightness(.78)', ease: 'none', scrollTrigger: { trigger: rc[i + 1], start: 'top 85%', end: 'top 14%', scrub: true } });
+  });
+  gsap.fromTo('.rword', { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: '.rstack', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  /* ---------- ROOTED: circular reveal ---------- */
+  const rv = $('#rReveal');
+  gsap.timeline({ scrollTrigger: { trigger: '.rooted', start: 'top top', end: '+=260%', pin: '.rooted__pin', scrub: .7, anticipatePin: 1 } })
+    .to(rv, { clipPath: 'circle(150% at 78% 62%)', ease: 'power2.inOut', duration: 3 }, 0)
+    .fromTo('.rooted__prod', { yPercent: 40, rotate: 8 }, { yPercent: 0, rotate: -4, ease: 'power2.out', duration: 3 }, .6)
+    .fromTo('.rooted__leaf', { xPercent: 60 }, { xPercent: 0, ease: 'power2.out', duration: 2.4 }, 1)
+    .to('.rlist li', { opacity: 1, y: 0, stagger: .25, duration: .8 }, 2.4)
+    .set({}, {}, 4.2);
+  gsap.set('.rlist li', { y: 20 });
 
   /* ---------- CONCERNS: horizontal ---------- */
   const track = $('#cTrack');
@@ -183,11 +189,9 @@
   /* reveals */
   $$('[data-split2]').forEach(el => gsap.from($$('.s2', el), { yPercent: 110, duration: 1.3, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
   ScrollTrigger.batch('.card', { start: 'top 94%', onEnter: b => gsap.from(b, { y: 70, opacity: 0, duration: 1.1, stagger: .08, ease: 'power3.out', clearProps: 'transform,opacity' }) });
-  gsap.from('.actives__photo', { clipPath: 'inset(100% 0 0 0)', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.actives__body', start: 'top 75%' } });
-  gsap.from('.actives__list li', { x: 50, opacity: 0, stagger: .12, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.actives__list', start: 'top 80%' } });
-  gsap.from('.actives__left > *', { x: -50, opacity: 0, stagger: .12, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.actives__left', start: 'top 80%' } });
-  gsap.from('.lab__img', { clipPath: 'inset(0 0 100% 0)', scale: 1.15, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.lab', start: 'top 70%' } });
-  gsap.from('.lab__inner > div > *', { y: 40, opacity: 0, duration: 1.1, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.lab', start: 'top 65%' } });
+  gsap.from('.pillars li', { y: 40, opacity: 0, stagger: .12, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.pillars', start: 'top 85%' } });
+  gsap.from('.badge', { rotate: -120, scale: .5, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.badge', start: 'top 90%' } });
+  gsap.from('.lab__l > *:not(.badge)', { y: 40, opacity: 0, stagger: .1, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.lab', start: 'top 70%' } });
   gsap.from('.tlist li', { y: 30, opacity: 0, stagger: .07, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.tlist', start: 'top 88%' } });
   gsap.from('.loc', { y: 50, opacity: 0, stagger: .12, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.locs', start: 'top 92%' } });
   gsap.from('.foot__word', { yPercent: 60, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.foot', start: 'top 92%' } });

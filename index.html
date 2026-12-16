@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Earthy by Ellenza — Skincare &amp; Aesthetic Skin Clinic</title>
-<meta name="claude:search" content="A fully animated e-commerce website for a skincare brand and aesthetic skin clinic, built with real product photography. A dark editorial hero with oversized type, pinned product callouts, a numbered actives section, shop by concern, a filterable shop with a working cart, and clinic treatments.">
+<meta name="claude:search" content="A fully animated e-commerce website for a skincare brand and aesthetic skin clinic, built with real product photography. A dark editorial hero with oversized type, a stacking four-step ritual with shoppable products, a circular forest reveal, shop by concern, a filterable shop with a working cart, and clinic treatments.">
 <meta name="description" content="Earthy by Ellenza: lab-tested skincare and an aesthetic skin clinic in Mangaluru and Mumbai.">
 <link rel="preload" href="vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
@@ -21,7 +21,7 @@
 <header class="nav" id="nav">
   <a href="#top" class="nav__logo" aria-label="Earthy by Ellenza"><img src="assets/img/logo.webp" alt=""><span>Earthy <i>by Ellenza</i></span></a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="#shop">Shop</a><a href="#anatomy">Formula</a><a href="#concerns">Concerns</a><a href="#clinic">Clinic</a><a href="#visit">Visit</a>
+    <a href="#shop">Shop</a><a href="#ritual">Ritual</a><a href="#concerns">Concerns</a><a href="#clinic">Clinic</a><a href="#visit">Visit</a>
   </nav>
   <div class="nav__actions">
     <button class="cartbtn" id="openCart" aria-label="Open bag"><span>Bag</span><b id="cartCount">0</b></button>
@@ -29,7 +29,7 @@
   </div>
 </header>
 <div class="mmenu" id="mmenu">
-  <a href="#shop">Shop</a><a href="#anatomy">Formula</a><a href="#concerns">Concerns</a><a href="#clinic">Clinic</a><a href="#visit">Visit</a>
+  <a href="#shop">Shop</a><a href="#ritual">Ritual</a><a href="#concerns">Concerns</a><a href="#clinic">Clinic</a><a href="#visit">Visit</a>
 </div>
 
 <main id="top">
@@ -82,37 +82,37 @@
   </div>
 </section>
 
-<!-- ANATOMY : pinned product + callouts (ref 1) -->
-<section class="anatomy" id="anatomy">
-  <div class="anatomy__pin">
-    <div class="anatomy__bg" aria-hidden="true">BLUE LOTUS</div>
-    <img class="aleaf" src="assets/cut/leaves.webp" alt="">
-
-    <aside class="rail" id="rail">
-      <div class="rail__item is-on"><img src="assets/cut/lotuscream.webp" alt=""><span>Peptide<br>support</span></div>
-      <div class="rail__item"><img src="assets/cut/lotuscleanser.webp" alt=""><span>Calm<br>cleanse</span></div>
-      <div class="rail__item"><img src="assets/cut/bff.webp" alt=""><span>Barrier<br>recovery</span></div>
-      <div class="rail__item"><img src="assets/cut/riceglass.webp" alt=""><span>Glass<br>polish</span></div>
-    </aside>
-
-    <div class="anatomy__stage">
-      <div class="anatomy__frame">
-        <img class="af is-on" src="assets/cut/lotuscream.webp" alt="Blue Lotus Peptide Renewal Cream">
-        <img class="af" src="assets/cut/lotuscleanser.webp" alt="Blue Lotus Cleanser">
-        <img class="af" src="assets/cut/bff.webp" alt="BFF Barrier Strengthening Cream">
-        <img class="af" src="assets/cut/riceglass.webp" alt="Rice Glass Instant Polish">
-      </div>
-      <div class="pill pill--1 is-on" data-s="0">Peptide-led renewal<i>✦</i></div>
-      <div class="pill pill--2 is-on" data-s="0">Calms the look of redness</div>
-      <div class="pill pill--3 is-on" data-s="0"><i>✦</i>Light, daily hydration</div>
-      <div class="pill pill--4 is-on" data-s="0">Soft, balanced finish</div>
-    </div>
-
-    <div class="anatomy__title">
-      <p class="eyebrow">// The Blue Lotus ritual</p>
-      <h2 class="h2" id="anTitle">Peptide<br>support</h2>
-      <p id="anText">A cream that keeps skin soft, bouncy and visibly renewed — without feeling heavy.</p>
-    </div>
+<!-- RITUAL : stacking cards -->
+<section class="ritual" id="ritual">
+  <div class="ritual__head">
+    <p class="eyebrow">// The Earthy ritual</p>
+    <h2 class="h2" data-split2>Four steps.<br>One calm routine.</h2>
+  </div>
+  <div class="rstack">
+    <article class="rcard" style="--bg:#123a25;--fg:#f1f4e3;--ac:#b9d27a">
+      <div class="rcard__txt"><span class="rno">01</span><h3>Cleanse</h3><p>Lift the day away with a gel-cream cleanser that leaves skin fresh, never tight.</p>
+        <div class="rbuy"><div><b>Blue Lotus Glow Renewal Cleanser</b><small>100 g · ₹899</small></div><button class="rbtn" data-add="lotuscleanser">Add to bag</button></div></div>
+      <div class="rcard__img"><img src="assets/img/lotuscleanser.webp" alt="Blue Lotus Glow Renewal Cleanser" loading="lazy"></div>
+      <span class="rword" aria-hidden="true">CLEANSE</span>
+    </article>
+    <article class="rcard" style="--bg:#dfe7c6;--fg:#10281a;--ac:#2f6b3f">
+      <div class="rcard__txt"><span class="rno">02</span><h3>Tone</h3><p>A fresh, juicy mist to rebalance and prep skin for everything that follows.</p>
+        <div class="rbuy"><div><b>Blue Magic Toner</b><small>₹380 <s>₹450</s></small></div><button class="rbtn" data-add="bluetoner">Add to bag</button></div></div>
+      <div class="rcard__img"><img src="assets/img/bluetoner.webp" alt="Blue Magic Toner" loading="lazy"></div>
+      <span class="rword" aria-hidden="true">TONE</span>
+    </article>
+    <article class="rcard" style="--bg:#f2c24b;--fg:#2a1d05;--ac:#2a1d05">
+      <div class="rcard__txt"><span class="rno">03</span><h3>Treat</h3><p>A concentrated glow-up for the days your skin needs a little extra attention.</p>
+        <div class="rbuy"><div><b>Glow Up</b><small>₹640 <s>₹750</s></small></div><button class="rbtn" data-add="glowup">Add to bag</button></div></div>
+      <div class="rcard__img"><img src="assets/img/glowup.webp" alt="Glow Up" loading="lazy"></div>
+      <span class="rword" aria-hidden="true">TREAT</span>
+    </article>
+    <article class="rcard" style="--bg:#c9dba0;--fg:#10281a;--ac:#123a25">
+      <div class="rcard__txt"><span class="rno">04</span><h3>Nourish</h3><p>Peptides and a cushiony finish to keep skin soft, bouncy and visibly renewed.</p>
+        <div class="rbuy"><div><b>Blue Lotus Peptide Renewal Cream</b><small>₹1,599</small></div><button class="rbtn" data-add="lotuscream">Add to bag</button></div></div>
+      <div class="rcard__img"><img src="assets/img/lotuscream.webp" alt="Blue Lotus Peptide Renewal Cream" loading="lazy"></div>
+      <span class="rword" aria-hidden="true">NOURISH</span>
+    </article>
   </div>
 </section>
 
@@ -155,37 +155,39 @@
   <p class="shop__note">Secure checkout · Lab tested formulas · Shipping across India</p>
 </section>
 
-<!-- ACTIVES (ref 3) -->
-<section class="actives" id="actives">
-  <h2 class="actives__title" data-split2>Rice Glass,<br>explained</h2>
-  <div class="actives__body">
-    <div class="actives__left">
-      <p class="eyebrow">// 15-minute glass-skin ritual</p>
-      <ul class="tags">
-        <li>Smooth</li><li>Polished</li><li>Hydrated</li>
+<!-- ROOTED : circular reveal -->
+<section class="rooted" id="rooted">
+  <div class="rooted__pin">
+    <div class="rooted__base"><h2>Rooted<br>in earth.</h2><p>Grown for skin.</p></div>
+    <div class="rooted__reveal" id="rReveal">
+      <div class="rooted__photo"></div>
+      <h2>Rooted<br>in earth.</h2><p>Grown for skin.</p>
+      <img class="rooted__prod" src="assets/cut/hero-rice.webp" alt="Rice Glass Instant Polish">
+      <img class="rooted__leaf" src="assets/cut/leaves.webp" alt="">
+      <ul class="rlist">
+        <li><b>/01</b><strong>Blue Lotus</strong><span>renew</span></li>
+        <li><b>/02</b><strong>Rice Glass</strong><span>polish</span></li>
+        <li><b>/03</b><strong>Berry Cocktail</strong><span>brighten</span></li>
+        <li><b>/04</b><strong>Silk Barrier</strong><span>cushion</span></li>
       </ul>
-      <div class="darkbox"><b>Rice</b><span>extract</span><b>Polish</b><span>15-minute ritual</span><b>Glow</b><span>glass-skin finish</span></div>
     </div>
-    <div class="actives__photo"><img class="al" src="assets/cut/leaves.webp" alt=""><img class="ap" src="assets/cut/hero-rice.webp" alt="Rice Glass Instant Polish"></div>
-    <ol class="actives__list">
-      <li><b>/01</b><strong>Rice extract</strong><span>gentle, soft-focus polish</span></li>
-      <li><b>/02</b><strong>Instant polish</strong><span>smooths in minutes</span></li>
-      <li><b>/03</b><strong>Hydration</strong><span>leaves skin supple</span></li>
-      <li><b>/04</b><strong>Barrier-friendly</strong><span>no stripped, tight feel</span></li>
-      <li><b>/05</b><strong>Glass finish</strong><span>luminous, even-looking skin</span></li>
-    </ol>
   </div>
 </section>
 
 <!-- LAB -->
 <section class="lab">
   <div class="lab__inner">
-    <div class="lab__img"><img class="al" src="assets/cut/leaves.webp" alt=""><img class="ap" src="assets/cut/blushduo.webp" alt="Strawberry lip balm"></div>
-    <div>
+    <div class="lab__l">
       <p class="eyebrow">// Our commitment to quality</p>
       <h2 class="h2">Lab tested.<br>Transparency<br>you can trust.</h2>
       <p class="lab__p">Independent laboratory testing for greater confidence in your skincare choices.</p>
+      <div class="badge"><svg viewBox="0 0 200 200"><defs><path id="bc" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#bc">LAB TESTED · TRANSPARENT · EARTH FRIENDLY ·</textPath></text></svg><img src="assets/img/logo.webp" alt=""></div>
     </div>
+    <ul class="pillars">
+      <li><b>01</b><div><h3>Independent testing</h3><p>Third-party laboratory results behind the formulas you use.</p></div></li>
+      <li><b>02</b><div><h3>Barrier-first formulas</h3><p>Gentle, effective care that supports skin instead of stripping it.</p></div></li>
+      <li><b>03</b><div><h3>Clinic informed</h3><p>Shaped by real treatment experience in our Mangaluru and Mumbai clinics.</p></div></li>
+    </ul>
   </div>
 </section>
 
