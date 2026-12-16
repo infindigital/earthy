@@ -173,8 +173,8 @@ img{display:block;max-width:100%}
 
 /* ===== nature / earth theme overrides ===== */
 .hero__bgimg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#07170e}
-.hero__bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,20,12,.42),rgba(6,20,12,.12) 50%,rgba(6,20,12,.72))}
-.hbg{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(38px) saturate(2.1) brightness(.95);opacity:0;transform:scale(1.12);transition:opacity 1.2s ease,transform 3s var(--ease)}
+.hero__bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,20,12,.5),rgba(6,20,12,.25) 50%,rgba(6,20,12,.78))}
+.hbg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1.3s ease,transform 3.5s var(--ease)}
 .hbg.is-on{opacity:1;transform:scale(1)}
 .hero__light{background:radial-gradient(closest-side,rgba(185,210,122,.55),rgba(185,210,122,.15) 50%,transparent 72%);right:auto;left:50%;bottom:-30%;margin-left:-45vw}
 .hero__grid{opacity:.35}
