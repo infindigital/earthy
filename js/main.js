@@ -173,6 +173,12 @@
 
   /* ---------- CATEGORIES ---------- */
   $$('[data-cnt]').forEach(el => { const n = PRODUCTS.filter(p => p.cat === el.dataset.cnt).length; el.textContent = n + ' products'; });
+  if (matchMedia('(hover:hover)').matches) $$('.cat').forEach(cat => {
+    const sp = document.createElement('i'); sp.className = 'spot'; cat.appendChild(sp);
+    const imgs = $$('.cat__imgs img', cat), qs = imgs.map((im, i) => ({ d: 14 + i * 9, x: gsap.quickTo(im, 'x', { duration: .8, ease: 'power3' }), y: gsap.quickTo(im, 'y', { duration: .8, ease: 'power3' }), r: gsap.quickTo(im, 'rotate', { duration: .9, ease: 'power3' }) }));
+    cat.addEventListener('pointermove', e => { const r = cat.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5; cat.style.setProperty('--mx', (nx + .5) * 100 + '%'); cat.style.setProperty('--my', (ny + .5) * 100 + '%'); qs.forEach((q, i) => { q.x(-nx * q.d * 1.6); q.y(-ny * q.d - 8); q.r(nx * (i % 2 ? -7 : 7)); }); });
+    cat.addEventListener('pointerleave', () => qs.forEach(q => { q.x(0); q.y(0); q.r(0); }));
+  });
   gsap.from('.cat', { y: 80, opacity: 0, scale: .96, stagger: .1, duration: 1.2, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.cats__grid', start: 'top 82%' } });
   gsap.from('.cat__imgs img', { yPercent: 30, opacity: 0, stagger: .06, duration: 1.2, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.cats__grid', start: 'top 78%' } });
 
