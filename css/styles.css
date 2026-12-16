@@ -325,3 +325,11 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
 .concern button:hover{background:#d6e2b8}.concern button.is-on{background:var(--ink);color:#fff}
 .concern__clear{padding:.5rem .9rem!important;background:transparent!important;opacity:.6}
 @media(max-width:780px){.concern{border-radius:22px;padding:1rem}.concern button{font-size:.75rem}}
+
+/* hero: clean light instead of leaf overlays */
+.hero__motes{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hero__motes i{position:absolute;left:var(--x);bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,248,214,.85);box-shadow:0 0 12px 3px rgba(255,240,180,.45);opacity:0;animation:mote var(--d) linear var(--l) infinite}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}85%{opacity:.6}100%{transform:translate(40px,-105vh);opacity:0}}
+.hero__floor{position:absolute;z-index:1;left:0;right:0;margin:auto;bottom:-6%;width:min(70vw,900px);height:26%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,244,200,.38),rgba(255,244,200,.1) 55%,transparent 75%);filter:blur(14px);pointer-events:none}
+.hero__pin::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(3,12,7,.55))}
+@media(prefers-reduced-motion:reduce){.hero__motes i{animation:none;opacity:.4}}
