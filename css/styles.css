@@ -281,3 +281,9 @@ img{display:block;max-width:100%}
 @media(max-width:800px){.hero__type{top:36%}.hero__photos{width:56vw;height:46%;bottom:5.2rem}}
 .hp img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center bottom}
 .hp{display:block}.hp img{position:absolute;inset:0}
+/* shop + cart use the original, unedited product photos */
+.card__img{background:#ddd;display:block;padding:0}
+.card__img::before{display:none}
+.card__img img{position:static;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;filter:none}
+.card:hover .card__img img{transform:scale(1.07)}
+.ci img{background:none;object-fit:cover;padding:0}

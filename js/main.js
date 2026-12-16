@@ -4,7 +4,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   const inr = n => '₹' + n.toLocaleString('en-IN');
-  const img = k => `assets/cut/${k}.webp`;
+  const img = k => `assets/img/${k}.webp`;
 
   /* ---------- Catalogue (from earthybyellenza.com) ---------- */
   const PRODUCTS = [
