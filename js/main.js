@@ -45,7 +45,7 @@
   /* ---------- Shop ---------- */
   const grid = $('#grid');
   grid.innerHTML = PRODUCTS.map(p => `
-    <article class="card" data-cat="${p.cat}">
+    <article class="card" data-cat="${p.cat}" data-id="${p.id}">
       <div class="card__img">
         ${p.was ? `<span class="card__tag">−${Math.round((1 - p.price / p.was) * 100)}%</span>` : ''}
         <img src="${img(p.id)}" alt="${p.name}" loading="lazy" width="500" height="600">
@@ -82,16 +82,28 @@
   renderCart();
 
   /* filters with FLIP */
-  function setFilter(f) {
-    $$('#filters button').forEach(x => x.classList.toggle('is-on', x.dataset.f === f));
+  const CONCERN = {
+    acne: ['breakout', 'berry', 'bluetoner', 'lotuscleanser'],
+    darkspots: ['glowup', 'riceglass', 'lipmagic', 'trueeyes', 'lotuscleanser'],
+    dry: ['bff', 'silkbalm', 'lotuscream', 'lotuscombo', 'bffcombo'],
+    dullness: ['glowup', 'riceglass', 'berry', 'lotuscream', 'bluetoner'],
+    oily: ['breakout', 'berry', 'bluetoner', 'lotuscleanser'],
+    normal: ['lotuscombo', 'bluetoner', 'lotuscream', 'berry', 'rosy', 'petal']
+  };
+  let fCat = 'all', fCon = '';
+  function applyFilter() {
+    $$('#filters button').forEach(x => x.classList.toggle('is-on', x.dataset.f === fCat));
+    $$('#concernBar [data-c]').forEach(x => { if (x.dataset.c) x.classList.toggle('is-on', x.dataset.c === fCon); else x.hidden = !fCon; });
     const cards = $$('.card'), first = cards.map(c => c.getBoundingClientRect());
-    cards.forEach(c => c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none');
+    cards.forEach(c => c.style.display = ((fCat === 'all' || c.dataset.cat === fCat) && (!fCon || CONCERN[fCon].includes(c.dataset.id))) ? '' : 'none');
     cards.forEach((c, i) => { if (c.style.display === 'none') return; const l = c.getBoundingClientRect();
       gsap.fromTo(c, { x: first[i].left - l.left, y: first[i].top - l.top, opacity: first[i].width ? 1 : 0, scale: first[i].width ? 1 : .94 }, { x: 0, y: 0, opacity: 1, scale: 1, duration: .8, ease: 'power3.out', overwrite: true }); });
     ScrollTrigger.refresh();
   }
+  function setFilter(f) { fCat = f; applyFilter(); }
   $('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
-  $$('.ccard,.cat').forEach(c => c.addEventListener('click', () => setTimeout(() => setFilter(c.dataset.go), 900)));
+  $('#concernBar').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; fCon = (b.dataset.c === fCon) ? '' : b.dataset.c; applyFilter(); });
+  $$('.cat').forEach(c => c.addEventListener('click', () => setTimeout(() => setFilter(c.dataset.go), 900)));
 
   /* nav */
   const burger = $('#burger'), mm = $('#mmenu');
@@ -191,18 +203,6 @@
     .to('.rlist li', { opacity: 1, y: 0, stagger: .25, duration: .8 }, 2.4)
     .set({}, {}, 4.2);
   gsap.set('.rlist li', { y: 20 });
-
-  /* ---------- CONCERNS: horizontal ---------- */
-  const track = $('#cTrack');
-  if (innerWidth > 860) {
-    const dist = () => Math.max(0, track.scrollWidth - (innerWidth - track.getBoundingClientRect().left + scrollX));
-    gsap.to(track, { x: () => -(dist() + 20), ease: 'none', scrollTrigger: { trigger: '.concerns__pin', start: 'top top', end: () => '+=' + (dist() + 20), pin: true, scrub: .6, invalidateOnRefresh: true } });
-  } else {
-    track.parentElement.style.cssText += ';overflow-x:auto'; track.style.cssText += ';padding-bottom:1rem';
-    track.parentElement.style.display = 'block';
-    $('.concerns__intro').style.cssText += ';padding-bottom:2rem';
-    track.style.overflowX = 'auto';
-  }
 
   /* reveals */
   $$('[data-split2]').forEach(el => gsap.from($$('.s2', el), { yPercent: 110, duration: 1.3, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));

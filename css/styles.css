@@ -312,3 +312,13 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
 .cat--a .cat__imgs img:nth-child(1){height:66%}
 @media(hover:none){.cat__cta{opacity:1;transform:none}}
 @media(max-width:860px){.cat::after{font-size:3.4rem}.cat--a::after{font-size:5rem}.cat__cta{padding:.5rem .8rem;font-size:.7rem}.cat__leaf{width:36%}}
+
+/* compact skin-concern bar */
+.concern{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin:-1rem 0 2rem;padding:.7rem .8rem .7rem 1.2rem;border-radius:99px;background:#fff;box-shadow:0 10px 30px -18px rgba(16,40,26,.35)}
+.concern__t{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2f6b3f}
+.concern__row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.concern button{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .9rem .3rem .3rem;border-radius:99px;background:var(--paper);font-size:.8rem;font-weight:600;transition:.4s var(--ease)}
+.concern button img{width:30px;height:30px;border-radius:50%;object-fit:cover;filter:saturate(.8)}
+.concern button:hover{background:#d6e2b8}.concern button.is-on{background:var(--ink);color:#fff}
+.concern__clear{padding:.5rem .9rem!important;background:transparent!important;opacity:.6}
+@media(max-width:780px){.concern{border-radius:22px;padding:1rem}.concern button{font-size:.75rem}}

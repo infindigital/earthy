@@ -21,7 +21,7 @@
 <header class="nav" id="nav">
   <a href="#top" class="nav__logo" aria-label="Earthy by Ellenza"><img src="assets/img/logo.webp" alt=""><span>Earthy <i>by Ellenza</i></span></a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#concerns">Concerns</a><a href="#clinic">Clinic</a><a href="#visit">Visit</a>
+    <a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#clinic">Clinic</a><a href="#visit">Visit</a>
   </nav>
   <div class="nav__actions">
     <button class="cartbtn" id="openCart" aria-label="Open bag"><span>Bag</span><b id="cartCount">0</b></button>
@@ -29,7 +29,7 @@
   </div>
 </header>
 <div class="mmenu" id="mmenu">
-  <a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#concerns">Concerns</a><a href="#clinic">Clinic</a><a href="#visit">Visit</a>
+  <a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#clinic">Clinic</a><a href="#visit">Visit</a>
 </div>
 
 <main id="top">
@@ -77,7 +77,7 @@
   <div class="stats">
     <div><b data-cnt="16" data-suffix="">0</b><span>Hero products</span></div>
     <div><b data-cnt="2" data-suffix="">0</b><span>Clinics</span></div>
-    <div><b data-cnt="7" data-suffix="">0</b><span>Skin concerns</span></div>
+    <div><b data-cnt="6" data-suffix="">0</b><span>Skin concerns</span></div>
     <div><b data-cnt="100" data-suffix="%">0</b><span>Lab tested</span></div>
   </div>
 </section>
@@ -122,25 +122,6 @@
   </div>
 </section>
 
-<!-- CONCERNS -->
-<section class="concerns" id="concerns">
-  <div class="concerns__pin">
-    <div class="concerns__intro">
-      <p class="eyebrow">// Shop by skin concern</p>
-      <h2 class="h2">What is your<br>skin telling<br>you?</h2>
-      <p>Pick the concern. We'll show you what to reach for.</p>
-    </div>
-    <div class="concerns__track" id="cTrack">
-      <a href="#shop" class="ccard" data-go="all"><img src="assets/img/c-acne.webp" alt=""><b>Acne Prone</b><span>6 products</span></a>
-      <a href="#shop" class="ccard" data-go="all"><img src="assets/img/c-darkspots.webp" alt=""><b>Dark spots</b><span>13 products</span></a>
-      <a href="#shop" class="ccard" data-go="cream"><img src="assets/img/c-dry.webp" alt=""><b>Dry</b><span>15 products</span></a>
-      <a href="#shop" class="ccard" data-go="treat"><img src="assets/img/c-dullness.webp" alt=""><b>Dullness</b><span>16 products</span></a>
-      <a href="#shop" class="ccard" data-go="all"><img src="assets/img/c-oily.webp" alt=""><b>Oily</b><span>14 products</span></a>
-      <a href="#shop" class="ccard" data-go="all"><img src="assets/img/c-normal.webp" alt=""><b>Normal</b><span>18 products</span></a>
-    </div>
-  </div>
-</section>
-
 <!-- SHOP -->
 <section class="shop" id="shop">
   <div class="shop__head">
@@ -157,6 +138,7 @@
       <button data-f="combo">Combos</button>
     </div>
   </div>
+  <div class="concern" id="concernBar"><span class="concern__t">Shop by skin concern</span><div class="concern__row"><button data-c="acne"><img src="assets/img/c-acne.webp" alt="" loading="lazy"><b>Acne prone</b></button><button data-c="darkspots"><img src="assets/img/c-darkspots.webp" alt="" loading="lazy"><b>Dark spots</b></button><button data-c="dry"><img src="assets/img/c-dry.webp" alt="" loading="lazy"><b>Dry</b></button><button data-c="dullness"><img src="assets/img/c-dullness.webp" alt="" loading="lazy"><b>Dullness</b></button><button data-c="oily"><img src="assets/img/c-oily.webp" alt="" loading="lazy"><b>Oily</b></button><button data-c="normal"><img src="assets/img/c-normal.webp" alt="" loading="lazy"><b>Normal</b></button><button class="concern__clear" data-c="" hidden>Clear ✕</button></div></div>
   <div class="grid" id="grid"></div>
   <p class="shop__note">Secure checkout · Lab tested formulas · Shipping across India</p>
 </section>
