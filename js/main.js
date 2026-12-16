@@ -146,6 +146,7 @@
   const hps = $$('.hp'), rows = $$('.hero__type .row');
   function setHero(i) {
     hps.forEach((h, k) => h.classList.toggle('is-on', k === i));
+    $$('.hbg').forEach((h, k) => h.classList.toggle('is-on', k === i));
     rows.forEach((r, k) => r.classList.toggle('is-lit', (k + i) % 2 === 0));
     $('#hpName').textContent = HERO[i][0]; $('#hpPrice').textContent = HERO[i][1]; $('#hpNo').textContent = '0' + (i + 1);
   }
