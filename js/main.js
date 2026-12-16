@@ -4,7 +4,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   const inr = n => '₹' + n.toLocaleString('en-IN');
-  const img = k => `assets/img/${k}.webp`;
+  const img = k => `assets/cut/${k}.webp`;
 
   /* ---------- Catalogue (from earthybyellenza.com) ---------- */
   const PRODUCTS = [
@@ -120,7 +120,7 @@
     document.body.classList.remove('is-loading');
     gsap.timeline({ defaults: { ease: 'expo.out' } })
       .from('.hero__type .row>span', { yPercent: 110, duration: 1.6, stagger: .12 })
-      .from('.hp.is-on', { yPercent: 18, opacity: 0, duration: 1.6 }, .2)
+      .from('.hp.is-on', { yPercent: 18, opacity: 0, duration: 1.6, clearProps: 'opacity,transform' }, .2)
       .from('.hero__dots', { scale: .6, opacity: 0, duration: 2 }, 0)
       .from('.meta, .hero__pill, .hero__count, .hero__scroll', { opacity: 0, y: 14, duration: 1.2, stagger: .08 }, .7)
       .from('.nav', { yPercent: -140, duration: 1 }, .5);
