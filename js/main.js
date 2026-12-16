@@ -34,7 +34,7 @@
     ['Pre-Wedding Skin Treatment', 'A paced, personalised plan so you arrive glowing.'],
     ['Hair Treatment', 'Scalp-first care for strength, shine and healthier hair.']
   ];
-  const HERO = [['Blue Lotus Peptide Renewal Cream', '₹1,599'], ['Rice Glass Instant Polish', '₹1,350'], ['Silk Barrier Balm', '₹795']];
+  const HERO = [['Blue Lotus Peptide Renewal Cream', '₹1,599'], ['Rice Glass Instant Polish', '₹1,350'], ['BFF Barrier Strengthening Cream', '₹999']];
   const ANAT = [
     ['Peptide<br>support', 'A cream that keeps skin soft, bouncy and visibly renewed — without feeling heavy.', ['Peptide-led renewal', 'Calms the look of redness', 'Light, daily hydration', 'Soft, balanced finish']],
     ['Calm<br>cleanse', 'A gel-cream cleanser that lifts the day away and leaves skin fresh, never tight.', ['Gentle daily cleanse', 'Fresh, non-stripping feel', 'Blue lotus extract', 'Prep for treatment steps']],
