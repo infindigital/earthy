@@ -103,7 +103,6 @@
   function setFilter(f) { fCat = f; applyFilter(); }
   $('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
   $('#concernBar').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; fCon = (b.dataset.c === fCon) ? '' : b.dataset.c; applyFilter(); });
-  $$('.cat').forEach(c => c.addEventListener('click', () => setTimeout(() => setFilter(c.dataset.go), 900)));
 
   /* nav */
   const burger = $('#burger'), mm = $('#mmenu');
@@ -182,17 +181,6 @@
   gsap.fromTo('.sig__photo', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.sig', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.from('.sig__arch', { clipPath: 'inset(100% 0 0 0 round 999px 999px 28px 28px)', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.sig__stage', start: 'top 80%' } });
   gsap.from('.sig__list li', { y: 40, opacity: 0, stagger: .12, duration: 1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.sig__list', start: 'top 85%' } });
-
-  /* ---------- CATEGORIES ---------- */
-  $$('[data-cnt]').forEach(el => { const n = PRODUCTS.filter(p => p.cat === el.dataset.cnt).length; el.textContent = n + ' products'; });
-  if (matchMedia('(hover:hover)').matches) $$('.cat').forEach(cat => {
-    const sp = document.createElement('i'); sp.className = 'spot'; cat.appendChild(sp);
-    const imgs = $$('.cat__imgs img', cat), qs = imgs.map((im, i) => ({ d: 14 + i * 9, x: gsap.quickTo(im, 'x', { duration: .8, ease: 'power3' }), y: gsap.quickTo(im, 'y', { duration: .8, ease: 'power3' }), r: gsap.quickTo(im, 'rotate', { duration: .9, ease: 'power3' }) }));
-    cat.addEventListener('pointermove', e => { const r = cat.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5; cat.style.setProperty('--mx', (nx + .5) * 100 + '%'); cat.style.setProperty('--my', (ny + .5) * 100 + '%'); qs.forEach((q, i) => { q.x(-nx * q.d * 1.6); q.y(-ny * q.d - 8); q.r(nx * (i % 2 ? -7 : 7)); }); });
-    cat.addEventListener('pointerleave', () => qs.forEach(q => { q.x(0); q.y(0); q.r(0); }));
-  });
-  gsap.from('.cat', { y: 80, opacity: 0, scale: .96, stagger: .1, duration: 1.2, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.cats__grid', start: 'top 82%' } });
-  gsap.from('.cat__imgs img', { yPercent: 30, opacity: 0, stagger: .06, duration: 1.2, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.cats__grid', start: 'top 78%' } });
 
   /* ---------- ROOTED: circular reveal ---------- */
   const rv = $('#rReveal');
