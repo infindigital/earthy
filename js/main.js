@@ -91,7 +91,7 @@
     ScrollTrigger.refresh();
   }
   $('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
-  $$('.ccard').forEach(c => c.addEventListener('click', () => setTimeout(() => setFilter(c.dataset.go), 900)));
+  $$('.ccard,.cat').forEach(c => c.addEventListener('click', () => setTimeout(() => setFilter(c.dataset.go), 900)));
 
   /* nav */
   const burger = $('#burger'), mm = $('#mmenu');
@@ -153,16 +153,28 @@
   $$('[data-count]').forEach(el => { const end = +el.dataset.count, o = { v: 0 }, suf = el.dataset.suffix ?? '+';
     ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: end, duration: 2, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v) + suf }) }); });
 
-  /* ---------- RITUAL: stacking cards ---------- */
-  const rc = $$('.rcard');
-  rc.forEach((card, i) => {
-    card.style.setProperty('--i', i);
-    const im = $('.rcard__img img', card);
-    gsap.fromTo(im, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.from($$('.rcard__txt > *', card), { y: 40, opacity: 0, stagger: .1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 75%' } });
-    if (rc[i + 1]) gsap.to(card, { scale: .93, filter: 'brightness(.78)', ease: 'none', scrollTrigger: { trigger: rc[i + 1], start: 'top 85%', end: 'top 14%', scrub: true } });
-  });
-  gsap.fromTo('.rword', { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: '.rstack', start: 'top bottom', end: 'bottom top', scrub: true } });
+  /* ---------- SIGNATURE: Blue Lotus showcase ---------- */
+  const sigLi = $$('#sigList li'), sigImg = $$('.sig__img');
+  let sigCur = 'lotuscleanser';
+  function sigShow(k) {
+    if (k === sigCur) return;
+    const out = sigImg.find(i => i.dataset.k === sigCur), inn = sigImg.find(i => i.dataset.k === k);
+    sigCur = k;
+    sigLi.forEach(l => l.classList.toggle('is-on', l.dataset.k === k));
+    gsap.to(out, { opacity: 0, y: 40, scale: .92, duration: .45, ease: 'power2.in', onComplete: () => { out.style.visibility = 'hidden'; } });
+    gsap.fromTo(inn, { opacity: 0, y: -50, scale: 1.06, rotate: -6, visibility: 'visible' }, { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 1, ease: 'expo.out', delay: .25 });
+  }
+  sigLi.forEach(l => { l.addEventListener('mouseenter', () => sigShow(l.dataset.k)); l.addEventListener('click', e => { if (!e.target.closest('button')) sigShow(l.dataset.k); }); });
+  gsap.to('.sig__leaf--a', { y: -22, rotate: -12, duration: 4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  gsap.to('.sig__leaf--b', { y: 20, rotate: 158, duration: 5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  gsap.fromTo('.sig__photo', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.sig', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.sig__arch', { clipPath: 'inset(100% 0 0 0 round 999px 999px 28px 28px)', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.sig__stage', start: 'top 80%' } });
+  gsap.from('.sig__list li', { y: 40, opacity: 0, stagger: .12, duration: 1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.sig__list', start: 'top 85%' } });
+
+  /* ---------- CATEGORIES ---------- */
+  $$('[data-cnt]').forEach(el => { const n = PRODUCTS.filter(p => p.cat === el.dataset.cnt).length; el.textContent = n + ' products'; });
+  gsap.from('.cat', { y: 80, opacity: 0, scale: .96, stagger: .1, duration: 1.2, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.cats__grid', start: 'top 82%' } });
+  gsap.from('.cat__imgs img', { yPercent: 30, opacity: 0, stagger: .06, duration: 1.2, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.cats__grid', start: 'top 78%' } });
 
   /* ---------- ROOTED: circular reveal ---------- */
   const rv = $('#rReveal');
