@@ -130,10 +130,10 @@
   function intro() {
     document.body.classList.remove('is-loading');
     gsap.timeline({ defaults: { ease: 'expo.out' } })
-      .from('.hero__type .row>span', { yPercent: 110, duration: 1.6, stagger: .12 })
-      .from('.hp.is-on', { yPercent: 18, opacity: 0, duration: 1.6, clearProps: 'opacity,transform' }, .2)
-      .from('.hero__dots', { scale: .6, opacity: 0, duration: 2 }, 0)
-      .from('.meta, .hero__pill, .hero__count, .hero__scroll', { opacity: 0, y: 14, duration: 1.2, stagger: .08 }, .7)
+      .from('.hx__copy > *', { y: 46, opacity: 0, duration: 1.4, stagger: .12 })
+      .from('.hx__blob', { xPercent: -30, duration: 1.8 }, 0)
+      .from('.hx__prod .hp.is-on', { yPercent: 14, opacity: 0, duration: 1.6, clearProps: 'opacity,transform' }, .3)
+      .from('.hx__pill, .hx__sprig', { opacity: 0, y: 20, duration: 1.2, stagger: .1 }, .9)
       .from('.nav', { yPercent: -140, duration: 1 }, .5);
   }
   const cnt = { v: 0 };
@@ -143,21 +143,19 @@
     .to(cnt, { v: 100, duration: 1.3, ease: 'power2.inOut', onUpdate: () => { $('.loader__count').innerHTML = `<b style="font-weight:600">${Math.round(cnt.v)}</b>%`; } }, .1);
 
   /* ---------- HERO: pinned, product swaps as you scroll ---------- */
-  const hps = $$('.hp'), rows = $$('.hero__type .row');
+  const hps = $$('.hp'), hdots = $$('.hx__dots button');
   function setHero(i) {
     hps.forEach((h, k) => h.classList.toggle('is-on', k === i));
     $$('.hbg').forEach((h, k) => h.classList.toggle('is-on', k === i));
-    rows.forEach((r, k) => r.classList.toggle('is-lit', (k + i) % 2 === 0));
-    $('#hpName').textContent = HERO[i][0]; $('#hpPrice').textContent = HERO[i][1]; $('#hpNo').textContent = '0' + (i + 1);
+    hdots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+    $('#hpName').textContent = HERO[i][0]; $('#hpPrice').textContent = HERO[i][1];
   }
-  ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: '+=260%', pin: '.hero__pin', scrub: true, anticipatePin: 1,
+  const heroST = ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: '+=260%', pin: '.hx__pin', scrub: true, anticipatePin: 1,
     onUpdate: s => setHero(Math.min(2, Math.floor(s.progress * 3))) });
-  if (!reduce) {
-    gsap.to('.hero__light', { x: -90, y: -40, duration: 7, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-    if (fine) {
-      const qx = gsap.quickTo('.hero__photos', 'x', { duration: 1.2, ease: 'power3' }), qy = gsap.quickTo('.hero__type', 'x', { duration: 1.4, ease: 'power3' }), qd = gsap.quickTo('.hero__dots', 'x', { duration: 1.6, ease: 'power3' });
-      addEventListener('pointermove', e => { const nx = e.clientX / innerWidth - .5; qx(nx * 24); qy(nx * -34); qd(nx * 50); });
-    }
+  hdots.forEach(d => d.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); lenis.scrollTo(heroST.start + (heroST.end - heroST.start) * (+d.dataset.i + .5) / 3); }));
+  if (!reduce && fine) {
+    const qx = gsap.quickTo('.hx__prod', 'x', { duration: 1.2, ease: 'power3' });
+    addEventListener('pointermove', e => qx((e.clientX / innerWidth - .5) * -26));
   }
 
   /* statement */
