@@ -120,7 +120,6 @@
   }
   const nav = $('#nav'); let lastY = 0;
   let hidden = false, ready = false; setTimeout(() => ready = true, 4500);
-  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { const y = s.scroll(); if (!ready) return; const h = y > lastY + 2 && y > 500 && !mm.classList.contains('is-on'); if (h !== hidden && Math.abs(y - lastY) > 2) { hidden = h; gsap.to(nav, { yPercent: h ? -140 : 0, duration: .6, ease: 'power3.out', overwrite: true }); } lastY = y; } });
 
   /* text splitting */
   $$('[data-words]').forEach(el => { el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' '); });
@@ -158,56 +157,24 @@
     addEventListener('pointermove', e => qx((e.clientX / innerWidth - .5) * -26));
   }
 
-  /* statement */
-  gsap.to('.statement__text .w', { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: '.statement__text', start: 'top 80%', end: 'bottom 55%', scrub: .6 } });
+  /* counters */
   $$('[data-count]').forEach(el => { const end = +el.dataset.count, o = { v: 0 }, suf = el.dataset.suffix ?? '+';
     ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: end, duration: 2, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v) + suf }) }); });
-
-  /* ---------- SIGNATURE: Blue Lotus showcase ---------- */
-  const sigLi = $$('#sigList li'), sigImg = $$('.sig__img');
-  let sigCur = 'lotuscleanser';
-  function sigShow(k) {
-    if (k === sigCur) return;
-    const out = sigImg.find(i => i.dataset.k === sigCur), inn = sigImg.find(i => i.dataset.k === k);
-    sigCur = k;
-    sigLi.forEach(l => l.classList.toggle('is-on', l.dataset.k === k));
-    gsap.to(out, { opacity: 0, y: 40, scale: .92, duration: .45, ease: 'power2.in', onComplete: () => { out.style.visibility = 'hidden'; } });
-    gsap.fromTo(inn, { opacity: 0, y: -50, scale: 1.06, rotate: -6, visibility: 'visible' }, { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 1, ease: 'expo.out', delay: .25 });
-  }
-  sigLi.forEach(l => { l.addEventListener('mouseenter', () => sigShow(l.dataset.k)); l.addEventListener('click', e => { if (!e.target.closest('button')) sigShow(l.dataset.k); }); });
-  gsap.to('.sig__leaf--a', { y: -22, rotate: -12, duration: 4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-  gsap.to('.sig__leaf--b', { y: 20, rotate: 158, duration: 5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-  gsap.fromTo('.sig__photo', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.sig', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from('.sig__arch', { clipPath: 'inset(100% 0 0 0 round 999px 999px 28px 28px)', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.sig__stage', start: 'top 80%' } });
-  gsap.from('.sig__list li', { y: 40, opacity: 0, stagger: .12, duration: 1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.sig__list', start: 'top 85%' } });
-
-  /* ---------- ROOTED: circular reveal ---------- */
-  const rv = $('#rReveal');
-  gsap.timeline({ scrollTrigger: { trigger: '.rooted', start: 'top top', end: '+=260%', pin: '.rooted__pin', scrub: .7, anticipatePin: 1 } })
-    .to(rv, { clipPath: 'circle(150% at 78% 62%)', ease: 'power2.inOut', duration: 3 }, 0)
-    .fromTo('.rooted__prod', { yPercent: 40, rotate: 8 }, { yPercent: 0, rotate: -4, ease: 'power2.out', duration: 3 }, .6)
-    .fromTo('.rooted__leaf', { xPercent: 60 }, { xPercent: 0, ease: 'power2.out', duration: 2.4 }, 1)
-    .to('.rlist li', { opacity: 1, y: 0, stagger: .25, duration: .8 }, 2.4)
-    .set({}, {}, 4.2);
-  gsap.set('.rlist li', { y: 20 });
 
   /* reveals */
   $$('[data-split2]').forEach(el => gsap.from($$('.s2', el), { yPercent: 110, duration: 1.3, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
   ScrollTrigger.batch('.card', { start: 'top 94%', onEnter: b => gsap.from(b, { y: 70, opacity: 0, duration: 1.1, stagger: .08, ease: 'power3.out', clearProps: 'transform,opacity' }) });
-  gsap.from('.pillars li', { y: 40, opacity: 0, stagger: .12, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.pillars', start: 'top 85%' } });
-  gsap.from('.badge', { rotate: -120, scale: .5, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.badge', start: 'top 90%' } });
-  gsap.from('.lab__l > *:not(.badge)', { y: 40, opacity: 0, stagger: .1, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.lab', start: 'top 70%' } });
-  gsap.from('.tlist li', { y: 30, opacity: 0, stagger: .07, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.tlist', start: 'top 88%' } });
-  gsap.from('.loc', { y: 50, opacity: 0, stagger: .12, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.locs', start: 'top 92%' } });
-  gsap.from('.foot__word', { yPercent: 60, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.foot', start: 'top 92%' } });
+  [['.sol__c', '.sol__grid'], ['.cert__b', '.cert__row'], ['.imp__s', '.imp__row'], ['.feat__c', '.feat__grid'], ['.proc__s', '.proc__steps']].forEach(([it, tr]) =>
+    gsap.from(it, { y: 50, opacity: 0, stagger: .09, duration: 1.1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: tr, start: 'top 85%' } }));
+  gsap.from('.cert__t > *, .proc__panel > *', { y: 36, opacity: 0, stagger: .1, duration: 1.1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.cert__in', start: 'top 80%' } });
 
-  /* clinic */
-  const tl = $$('#tlist li');
-  function showT(i) { tl.forEach((l, k) => l.classList.toggle('is-on', k === i));
-    gsap.fromTo(['#ttitle', '#tdesc', '#tno'], { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .07, ease: 'power3.out' });
-    $('#ttitle').textContent = TREAT[i][0]; $('#tdesc').textContent = TREAT[i][1]; $('#tno').textContent = String(i + 1).padStart(2, '0'); }
-  tl.forEach((l, i) => { l.addEventListener('mouseenter', () => showT(i)); l.addEventListener('click', () => showT(i)); });
-  showT(0);
+  /* header scroll-spy */
+  const navA = $$('.nav__links a');
+  navA.forEach(a => { const id = a.getAttribute('href'); const t = id === '#top' ? $('.hero') : $(id); if (!t) return;
+    ScrollTrigger.create({ trigger: t, start: 'top 55%', end: 'bottom 55%', onToggle: s => { if (s.isActive) navA.forEach(x => x.classList.toggle('is-on', x === a)); } }); });
+
+  /* footer shop links jump to a filter */
+  $$('.ft [data-go]').forEach(a => a.addEventListener('click', () => setTimeout(() => setFilter(a.dataset.go), 900)));
 
   $('#news').addEventListener('submit', e => { e.preventDefault(); e.target.reset(); toast('Thank you — you’re on the list.'); });
 
