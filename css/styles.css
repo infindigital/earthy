@@ -494,3 +494,13 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
 .nav__logo small,.ft__logo small{display:block}
 .imp__in{grid-template-columns:1.05fr 2fr}
 @media(max-width:1100px){.imp__in{grid-template-columns:1fr}}
+/* ===== HERO v3: single photo, like reference ===== */
+.hx__pin{height:calc(100svh - var(--nh));min-height:600px;margin-top:var(--nh)}
+.hx__photo{inset:0 0 0 auto;width:68%;top:0}
+.hx__photo img{width:100%;height:100%;object-fit:cover;object-position:48% 28%}
+.hx__blob{top:0!important}.hx__blob--d{height:100%!important}
+.hx__copy{top:50%!important}
+.hx__b--line{padding:.6rem 1.4rem .6rem .7rem}.hx__play{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor}.hx__play svg{width:14px;height:14px}
+.hx__sprig{left:calc(47% - 56px);bottom:11%;width:110px;rotate:-8deg}
+@media(max-width:800px){.hx__photo{inset:0;width:100%}.hx__photo img{object-position:50% 60%}.hx__pin{height:auto;min-height:calc(100svh - var(--nh))}.hx__blob--m{height:56%!important;top:0!important}.hx__photo{top:0}}
+@media(max-width:800px){.hx__pin{height:calc(100svh - var(--nh))}.hx__photo{top:40%;bottom:0;height:auto}.hx__photo img{object-position:48% 22%}.hx__copy{top:1.8rem!important;translate:0 0}.hx__blob--m{height:50%!important}}
